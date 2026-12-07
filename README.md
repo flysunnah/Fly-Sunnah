@@ -258,6 +258,19 @@ The implementation direction is a modular enterprise core with strict module bou
 
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the full blueprint and [`docs/DOMAIN-MODEL.md`](docs/DOMAIN-MODEL.md) for the domain model.
 
+## OTA supplier research
+
+The OTA / Travel suite has a consolidated supplier-intelligence and implementation-design package covering Jazeera Airways, US-Bangla Airlines, payment/3-D Secure observations, Google ITA Matrix, and Biman discovery.
+
+- [OTA research index](docs/ota/README.md)
+- [Supplier research dossier](docs/ota/RESEARCH-DOSSIER.md)
+- [Sanitized API inventory](docs/ota/API-INVENTORY.json)
+- [OTA target architecture](docs/ota/ARCHITECTURE.md)
+- [Security and privacy assessment](docs/ota/SECURITY-PRIVACY.md)
+- [OTA implementation roadmap](docs/ota/IMPLEMENTATION-ROADMAP.md)
+
+These documents record browser-observed evidence and explicitly distinguish it from supported partner APIs. They do not claim live supplier connectivity or production booking/payment capability.
+
 ## Technology direction
 
 - **Web:** React / Next.js direction
