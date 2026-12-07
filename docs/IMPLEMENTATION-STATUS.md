@@ -61,3 +61,20 @@ Super Admin controls approved capabilities through configuration, feature flags,
 ### Current status
 
 This repository is in the foundation-to-implementation stage. The existing document workbench remains intact while the enterprise platform structure is progressively added around it.
+
+
+## OTA / Travel research baseline — 2026-12-07
+
+### Documentation completed
+
+- Consolidated Jazeera Airways browser-flow and selected request/response evidence.
+- Consolidated US-Bangla public-site and Zenith FrontOffice resource evidence.
+- Recorded Ottu configuration, MyFatoorah/CyberSource route, Entersekt ACS resource, and unverified MPGS/Modirum leads.
+- Recorded Google ITA Matrix and Biman booking-site discovery leads.
+- Added sanitized API inventory, target architecture, security/privacy assessment, and phased implementation roadmap.
+
+### Current implementation status
+
+Research and architecture documentation only. No live airline supplier adapter, payment adapter, ticketing workflow, or production booking integration is activated by this change. Jazeera and US-Bangla remain research-only until official partner documentation, authorization, and sandbox credentials are obtained.
+
+See [OTA research index](ota/README.md).

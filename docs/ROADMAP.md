@@ -97,3 +97,16 @@
 - Observability
 - Horizontal scaling
 - Service extraction where justified
+
+
+## Phase 10 — OTA / Travel supplier integration
+- Consolidated supplier research and evidence register
+- Canonical flight, itinerary, offer, ancillary, booking, ticket, and payment models
+- Supplier adapter registry and capability declarations
+- Sandbox/mock supplier adapter and contract tests
+- Official partner API onboarding and credential management
+- Booking state machine, repricing, ticketing, cancellation, and refund orchestration
+- Payment intent, webhook verification, idempotency, and reconciliation
+- Agent/customer OTA workspace and operational monitoring
+
+See [docs/ota/README.md](ota/README.md) for the research dossier, endpoint inventory, architecture, security assessment, and supplier activation gates.

@@ -1,0 +1,410 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-07",
+  "project": "Fly Sunnah OTA",
+  "classification": {
+    "VERIFIED": "A supplied response or captured request/response directly supports the fact.",
+    "OBSERVED": "A resource or request was present in supplied browser evidence.",
+    "INFERRED": "Plausible interpretation, not confirmed by backend evidence.",
+    "UNKNOWN": "Insufficient evidence.",
+    "NOT_TESTED": "No test performed."
+  },
+  "handling": {
+    "rawCapturesCommitted": false,
+    "secretsIncluded": false,
+    "customerDataIncluded": false,
+    "note": "Raw browser captures contain session/authentication material and telemetry identifiers. Only sanitized endpoint names and non-sensitive schema observations are represented here."
+  },
+  "suppliers": [
+    {
+      "id": "jazeera-airways",
+      "name": "Jazeera Airways",
+      "surface": "www.jazeeraairways.com",
+      "researchStatus": "BROWSER_FLOW_OBSERVED",
+      "productionReadiness": "BLOCKED_PARTNER_DOCUMENTATION_REQUIRED",
+      "evidence": [
+        {
+          "id": "j9-pages-001",
+          "type": "page-flow",
+          "status": "OBSERVED",
+          "value": [
+            "/en-bd/flights",
+            "/passengers",
+            "/seat-customization-v2",
+            "/baggage-v2",
+            "/travelExtras",
+            "/review-payV2"
+          ],
+          "notes": "Observed page sequence in supplied browser evidence; not asserted as the only possible journey."
+        },
+        {
+          "id": "j9-addons-001",
+          "type": "graphql-request",
+          "method": "POST",
+          "url": "https://www.jazeeraairways.com/api/addons",
+          "operationName": "Addons",
+          "status": "OBSERVED",
+          "requestedFields": {
+            "skuCategories": [
+              "MEALL",
+              "XBAGG",
+              "NONSS",
+              "SEATT",
+              "INSUR",
+              "AIRPT",
+              "ASSIS",
+              "PASEN",
+              "DUTYF",
+              "ONBOA",
+              "WHEEL",
+              "LOUNG",
+              "CROSSS",
+              "OTHERS"
+            ],
+            "connections": [
+              "flightProductId",
+              "origin",
+              "destination",
+              "departureDate",
+              "duration",
+              "segments.flightId",
+              "segments.departureTime",
+              "segments.departureAirportCode",
+              "segments.arrivalTime",
+              "segments.arrivalAirportCode",
+              "segments.carrierCode",
+              "segments.flightNumber",
+              "segments.operatingCarrierCode",
+              "segments.operatingCarrierFlightNumber"
+            ],
+            "passengers": [
+              "id",
+              "type",
+              "isPrimary",
+              "hasInfant",
+              "identityDetails.title",
+              "identityDetails.firstName",
+              "identityDetails.lastName"
+            ]
+          },
+          "responseStatus": "UNKNOWN",
+          "notes": "Request selection set observed; checkout/session/authentication values deliberately omitted."
+        },
+        {
+          "id": "j9-baggage-001",
+          "type": "rest-request-response",
+          "method": "POST",
+          "url": "https://www.jazeeraairways.com/api/baggage-allowances",
+          "status": "VERIFIED",
+          "requestBody": "empty",
+          "responseFields": {
+            "data.baggageAllowances[0].baggageallowance": "20",
+            "data.baggageAllowances[0].weightType": "Kilograms",
+            "data.baggageAllowances[0].flightProductId": "opaque identifier"
+          },
+          "notes": "20 kg applies only to the returned product/itinerary context; not a universal airline allowance."
+        },
+        {
+          "id": "j9-payment-options-001",
+          "type": "rest-request",
+          "method": "POST",
+          "url": "https://www.jazeeraairways.com/api/payment-options",
+          "status": "OBSERVED",
+          "requestFields": [
+            "country",
+            "currencyCode",
+            "gatewayCode",
+            "isFareLockAvailable",
+            "context",
+            "redirectUrl"
+          ],
+          "observedGatewayCodes": [
+            "AMEX",
+            "CREDITCARD",
+            "MADA"
+          ],
+          "responseStatus": "UNKNOWN",
+          "notes": "Captured request values do not prove payment completion."
+        },
+        {
+          "id": "j9-reserve-001",
+          "type": "rest-request",
+          "method": "POST",
+          "url": "https://www.jazeeraairways.com/api/reserve",
+          "status": "OBSERVED",
+          "requestFields": [
+            "checkoutId",
+            "token",
+            "paymentType"
+          ],
+          "responseStatus": "UNKNOWN",
+          "notes": "Sensitive values are omitted; no successful reservation or ticket issuance is asserted."
+        },
+        {
+          "id": "j9-content-endpoints",
+          "type": "endpoint-family",
+          "status": "OBSERVED",
+          "paths": [
+            "/api/aem-agent-navigation",
+            "/api/aem-footer-graphql",
+            "/api/aem-footer-v2",
+            "/api/aem-homepage-v2",
+            "/api/aem-jazeera-config",
+            "/api/translations",
+            "/api/fare-products-v2",
+            "/api/seat-meals-content-v2",
+            "/api/travel-extras-content-v2",
+            "/bag3d/assets/bags.json",
+            "/bag3d/assets/glyphs.json"
+          ],
+          "notes": "Resource paths observed; individual schemas and methods are not fully established."
+        },
+        {
+          "id": "j9-search-endpoints",
+          "type": "endpoint-family",
+          "status": "OBSERVED",
+          "paths": [
+            "/api/offers",
+            "/api/offers/simple",
+            "/api/calendar",
+            "/api/flights",
+            "/api/promo-code"
+          ],
+          "notes": "Endpoint paths observed in supplied inventory; not a public partner API contract."
+        },
+        {
+          "id": "j9-checkout-endpoints",
+          "type": "endpoint-family",
+          "status": "OBSERVED",
+          "paths": [
+            "/api/tripsell",
+            "/api/auth",
+            "/api/auth/refresh",
+            "/api/trip-summary",
+            "/api/passengers-v3",
+            "/api/order/update/contact",
+            "/api/seatmap-v2",
+            "/api/baggageAvailability",
+            "/api/shop/{id}/htsAddons",
+            "/api/checkout-addons",
+            "/api/psf",
+            "/api/payment-config"
+          ],
+          "notes": "Endpoint paths observed; request/response contracts require separate documentation."
+        },
+        {
+          "id": "j9-ottu-config-001",
+          "type": "payment-configuration-response",
+          "method": "GET",
+          "url": "https://pay.jazeeraairways.com/b/api/v1/config/",
+          "status": "VERIFIED",
+          "responseFields": {
+            "title_en": "Jazeera Airways Kuwait",
+            "website": "https://www.jazeeraairways.com/",
+            "websocket_url": "wss://wsprd01.ottu.net",
+            "logo_url": "Ottu-hosted S3 asset"
+          },
+          "notes": "Merchant configuration response observed; no transaction success inferred."
+        },
+        {
+          "id": "j9-myfatoorah-cybersource-001",
+          "type": "hosted-payment-page",
+          "status": "OBSERVED",
+          "url": "https://sa.myfatoorah.com/En/SAU/PayInvoice/CyberSource",
+          "notes": "Path names CyberSource within a MyFatoorah-hosted route; authorization, capture, settlement, and provider topology are unknown. Payment identifiers omitted."
+        },
+        {
+          "id": "j9-entersekt-001",
+          "type": "3ds-acs-static-resource",
+          "status": "OBSERVED",
+          "host": "acs2.3ds.entersekt.eu",
+          "pathPattern": "/mdpayacs/auths/{redacted}/content/screen.css",
+          "notes": "Static ACS content resource only; no complete 3DS authentication exchange captured."
+        },
+        {
+          "id": "j9-mpgs-001",
+          "type": "payment-provider-lead",
+          "status": "UNKNOWN",
+          "name": "MPGS",
+          "notes": "Appeared in prior inventory; a complete raw request/response contract was not present in retrieved evidence."
+        },
+        {
+          "id": "j9-modirum-001",
+          "type": "3ds-provider-lead",
+          "status": "UNKNOWN",
+          "name": "Modirum",
+          "notes": "Mentioned in prior inventory; a distinct host/path and exchange were not re-established."
+        }
+      ]
+    },
+    {
+      "id": "us-bangla-airlines",
+      "name": "US-Bangla Airlines",
+      "surfaces": [
+        "https://usbair.com",
+        "https://cdn.usbair.com",
+        "https://alphaapi.usbair.com",
+        "https://fo-usba.ttinteractive.com"
+      ],
+      "researchStatus": "FRONTEND_AND_SUPPORTING_REQUESTS_OBSERVED",
+      "productionReadiness": "BLOCKED_PARTNER_DOCUMENTATION_REQUIRED",
+      "evidence": [
+        {
+          "id": "usba-nextjs-001",
+          "type": "frontend-fingerprint",
+          "status": "OBSERVED",
+          "resources": [
+            "/_next/static/chunks/pages/_app-*.js",
+            "/_next/static/chunks/pages/index-*.js",
+            "/_next/static/*/_buildManifest.js"
+          ],
+          "notes": "Next.js production asset structure observed on usbair.com."
+        },
+        {
+          "id": "usba-frontoffice-001",
+          "type": "frontend-fingerprint",
+          "status": "OBSERVED",
+          "technologies": [
+            "Zenith FrontOffice",
+            "Kestrel response header",
+            "Modernizr",
+            "jQuery 2.1.3",
+            "Typeahead/Bloodhound",
+            "Vue 3",
+            "FormValidation",
+            "Popper",
+            "Lodash",
+            "intl-tel-input 25.14.1"
+          ],
+          "notes": "Browser-visible assets/headers only; no database or internal backend architecture inferred."
+        },
+        {
+          "id": "usba-searchcriteria-001",
+          "type": "content-resource",
+          "method": "GET",
+          "url": "https://fo-usba.ttinteractive.com/Zenith/FrontOffice/Content/usbangla/SearchCriteria",
+          "status": "OBSERVED",
+          "notes": "Request observed. Direct follow-up fetch returned NotAuthorized/401 in that attempt; content schema remains unknown."
+        },
+        {
+          "id": "usba-popup-config-001",
+          "type": "configuration-response",
+          "method": "GET",
+          "url": "https://alphaapi.usbair.com/api/common-json-view?tag=popup-advertisement",
+          "status": "VERIFIED",
+          "responseFields": {
+            "tag": "popup-advertisement",
+            "static": false,
+            "isActive": true,
+            "advertisementPopup.enabled": false,
+            "pageMetadata.title": "US-Bangla Airlines",
+            "pageMetadata.description": "Singapore Changi Airport Terminal Update",
+            "desktopImageDimensions": "700x600",
+            "mobileImageDimensions": "358x660"
+          },
+          "notes": "Record active and popup disabled are distinct flags."
+        },
+        {
+          "id": "usba-captcha-config-001",
+          "type": "configuration-request",
+          "method": "GET",
+          "url": "https://usbair.com/api/common-json-view?tag=search-flight-captcha",
+          "status": "OBSERVED",
+          "responseStatus": "UNKNOWN"
+        },
+        {
+          "id": "usba-ip-finder-001",
+          "type": "supporting-api-request",
+          "method": "GET",
+          "url": "https://alphaapi.usbair.com/api/ip-finder",
+          "status": "OBSERVED",
+          "responseStatus": "UNKNOWN"
+        },
+        {
+          "id": "usba-chatbot-permission-001",
+          "type": "supporting-api-request",
+          "method": "GET",
+          "url": "https://alphaapi.usbair.com/api/chatbot-permission/view/get-permission",
+          "status": "OBSERVED",
+          "responseStatus": "UNKNOWN"
+        },
+        {
+          "id": "usba-rybbit-001",
+          "type": "analytics-and-session-replay",
+          "status": "VERIFIED",
+          "resources": [
+            "https://rybbit.prd.citizenplane.com/api/replay.js",
+            "https://rybbit.prd.citizenplane.com/api/track",
+            "https://rybbit.prd.citizenplane.com/api/session-replay/record/{site-id}"
+          ],
+          "observedPayloadFields": [
+            "hostname",
+            "pathname",
+            "page_title",
+            "screenWidth",
+            "screenHeight",
+            "language",
+            "referrer",
+            "DOM mutation event batches",
+            "scroll event coordinates"
+          ],
+          "notes": "Requests and payload structures observed. Masking, retention, consent, and access controls are unknown. Browser test overlay text in replay is treated as capture contamination."
+        },
+        {
+          "id": "usba-datadome-001",
+          "type": "bot-management-script",
+          "method": "POST",
+          "url": "https://api-js.datadome.co/js/",
+          "status": "OBSERVED",
+          "notes": "Client integration request observed; server-side enforcement mode unknown."
+        },
+        {
+          "id": "usba-analytics-001",
+          "type": "analytics",
+          "status": "OBSERVED",
+          "resources": [
+            "Google Tag/Analytics",
+            "Meta/Facebook Pixel PageView"
+          ],
+          "notes": "Tracking requests observed. Conversion event firing is not proof of a completed purchase."
+        }
+      ]
+    },
+    {
+      "id": "google-ita-matrix",
+      "name": "Google ITA Matrix",
+      "surface": "https://matrix.itasoftware.com/search",
+      "researchStatus": "PUBLIC_APP_SHELL_DISCOVERED",
+      "productionReadiness": "UNKNOWN",
+      "evidence": [
+        {
+          "id": "ita-shell-001",
+          "type": "web-app-shell",
+          "status": "OBSERVED",
+          "resources": [
+            "Angular app-root",
+            "alkaliInitData",
+            "runtime JavaScript/CSS",
+            "Google API JavaScript"
+          ],
+          "notes": "Public app shell only; no supported OTA API or booking integration contract established."
+        }
+      ]
+    },
+    {
+      "id": "biman-bangladesh",
+      "name": "Biman Bangladesh Airlines",
+      "surface": "https://booking.biman-airlines.com/dx/BGDX/",
+      "researchStatus": "DIRECT_BOOKING_SITE_DISCOVERED",
+      "productionReadiness": "UNKNOWN",
+      "evidence": [
+        {
+          "id": "biman-site-001",
+          "type": "booking-site",
+          "status": "OBSERVED",
+          "notes": "Direct booking site URL discovered; no API contract established."
+        }
+      ]
+    }
+  ]
+}
